@@ -1,0 +1,37 @@
+{
+    "name": "blutui/canvas",
+    "description": "Adds the power of Canvas to Laravel",
+    "keywords": ["laravel", "canvas", "blutui"],
+    "authors": [
+        {
+            "name": "Jayan Ratna",
+            "email": "jayan@blutui.com"
+        }
+    ],
+    "require": {
+        "php": "^7.3|^8.0",
+        "ext-json": "*",
+        "illuminate/support": "^8.32",
+        "twig/twig": "^3.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Blutui\\Canvas\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Blutui\\Canvas\\CanvasServiceProvider"
+            ],
+            "aliases": {
+                "Canvas": "Blutui\\Canvas\\Facades\\Canvas"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
