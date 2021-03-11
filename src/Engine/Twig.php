@@ -20,7 +20,7 @@ class Twig extends CompilerEngine
 	/**
 	 * Used to find the file that has failed.
 	 *
-	 * @var \TwigBridge\Twig\Loader
+	 * @var \Blutui\Canvas\Twig\Loader
 	 */
 	protected $loader = [];
 
@@ -39,10 +39,8 @@ class Twig extends CompilerEngine
 
 	/**
 	 * Get the global data.
-	 *
-	 * @return array
 	 */
-	public function getGlobalData()
+	public function getGlobalData(): array
 	{
 		return $this->globalData;
 	}
@@ -51,10 +49,8 @@ class Twig extends CompilerEngine
 	 * Set global data sent to the view.
 	 *
 	 * @param array $globalData global data
-	 *
-	 * @return void
 	 */
-	public function setGlobalData(array $globalData)
+	public function setGlobalData(array $globalData): void
 	{
 		$this->globalData = $globalData;
 	}
@@ -65,10 +61,8 @@ class Twig extends CompilerEngine
 	 * @param string $path full file path to Twig template
 	 *
 	 * @throws Error|\ErrorException when unable to load the requested path
-	 *
-	 * @return string
 	 */
-	public function get($path, array $data = [])
+	public function get($path, array $data = []): string
 	{
 		$data = array_merge($this->globalData, $data);
 
@@ -100,10 +94,14 @@ class Twig extends CompilerEngine
 		if ($templateFile && file_exists($templateFile)) {
 			$file = $templateFile;
 		} elseif ($templateFile) {
+			// Attempt to locate full path to file
 			try {
-				$file = $this->loader->findTemplate($templateFile);
+				if ($this->loader instanceof Loader) {
+					// Outside of unit test, we should be able to load the file
+					$file = $this->loader->findTemplate($templateFile);
+				}
 			} catch (LoaderError $exception) {
-				// Unable to load
+				// Unable to load template
 			}
 		}
 

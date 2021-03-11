@@ -96,30 +96,11 @@ return [
 		|
 		*/
 		'enabled' => [
+			'Blutui\Canvas\Extension\Loader\Filters',
 			'Blutui\Canvas\Extension\Loader\Functions',
+
 			'Blutui\Canvas\Extension\Laravel\Config',
 			'Blutui\Canvas\Extension\Laravel\Session',
-
-			'Tenant\Twig\Extensions\Legacy\NunjuckCompatabiltyExtension',
-			'Tenant\Twig\Extensions\Legacy\CollectionExtension',
-			'Tenant\Twig\Extensions\Legacy\FormExtension',
-			'Tenant\Twig\Extensions\Legacy\MenuExtension',
-			'Tenant\Twig\Extensions\Components\CmsAudioExtension',
-			'Tenant\Twig\Extensions\Components\CmsButtonExtension',
-			'Tenant\Twig\Extensions\Components\CmsCodeExtension',
-			'Tenant\Twig\Extensions\Components\CmsEmbedExtension',
-			'Tenant\Twig\Extensions\Components\CmsHeadingExtension',
-			'Tenant\Twig\Extensions\Components\CmsImageExtension',
-			'Tenant\Twig\Extensions\Components\CmsListExtension',
-			'Tenant\Twig\Extensions\Components\CmsTextExtension',
-			'Tenant\Twig\Extensions\Components\CmsVideoExtension',
-			'Tenant\Twig\Extensions\Components\CmsQuoteExtension',
-
-			'Tenant\Twig\Extensions\DumpExtension',
-			'Tenant\Twig\Extensions\FileExtension',
-			'Tenant\Twig\Extensions\AgentExtension',
-			'Tenant\Twig\Extensions\CmsModulesExtension',
-			'Tenant\Twig\Extensions\SecurityExtension',
 		],
 
 		/*

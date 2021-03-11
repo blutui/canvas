@@ -8,6 +8,7 @@ use Illuminate\View\Compilers\CompilerInterface;
 use InvalidArgumentException;
 use Twig\Environment;
 use Twig\Error\LoaderError;
+use Twig\TemplateWrapper;
 
 class Compiler implements CompilerInterface
 {
@@ -26,10 +27,8 @@ class Compiler implements CompilerInterface
 
 	/**
 	 * Returns the instance of Twig used to render the template.
-	 *
-	 * @return Environment
 	 */
-	public function getTwig()
+	public function getTwig(): Environment
 	{
 		return $this->twig;
 	}
@@ -41,8 +40,7 @@ class Compiler implements CompilerInterface
 	 */
 	public function getCompiledPath($path)
 	{
-		// return $this->twig->getCacheFilename($path);
-		return $path;
+		return $this->twig->getCacheFilename($path);
 	}
 
 	/**
@@ -76,22 +74,15 @@ class Compiler implements CompilerInterface
 	 * @param string $path
 	 *
 	 * @throws \InvalidArgumentException
-	 *
-	 * @return \Twig\TemplateWrapper
 	 */
-	public function load($path)
+	public function load($path): TemplateWrapper
 	{
 		// Load template
 		try {
-			// $template = $this->twig->loadTemplate($this->twig->getTemplateClass($path), $path);
 			$template = $this->twig->load($path);
 		} catch (LoaderError $e) {
 			throw new InvalidArgumentException("Error loading $path: " . $e->getMessage(), $e->getCode(), $e);
 		}
-
-		// if ($template instanceof Template) {
-		// 	$template->setFiredEvents(true);
-		// }
 
 		return $template;
 	}

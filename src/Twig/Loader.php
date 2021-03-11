@@ -38,7 +38,10 @@ class Loader implements LoaderInterface
 		$this->extension = $extension;
 	}
 
-	public function findTemplate($name)
+	/**
+	 * Return path to template without the need for the extension.
+	 */
+	public function findTemplate(string $name): string
 	{
 		if ($this->files->exists($name)) {
 			return $name;
@@ -59,7 +62,10 @@ class Loader implements LoaderInterface
 		return $this->cache[$name];
 	}
 
-	protected function normalizeName($name)
+	/**
+	 * Normalise the Twig template name to a name the ViewFinder can use.
+	 */
+	protected function normalizeName(string $name): string
 	{
 		if ($this->files->extension($name) === $this->extension) {
 			$name = substr($name, 0, -(strlen($this->extension) + 1));
@@ -68,6 +74,9 @@ class Loader implements LoaderInterface
 		return $name;
 	}
 
+	/**
+	 * {@inheritdoc}
+	 */
 	public function exists(string $name)
 	{
 		try {
@@ -79,18 +88,27 @@ class Loader implements LoaderInterface
 		return true;
 	}
 
-	public function getSourceContext(string $name): \Twig\Source
+	/**
+	 * {@inheritdoc}
+	 */
+	public function getSourceContext(string $name): Source
 	{
 		$path = $this->findTemplate($name);
 
 		return new Source($this->files->get($path), $name, $path);
 	}
 
+	/**
+	 * {@inheritdoc}
+	 */
 	public function getCacheKey(string $name): string
 	{
 		return $this->findTemplate($name);
 	}
 
+	/**
+	 * {@inheritdoc}
+	 */
 	public function isFresh(string $name, int $time): bool
 	{
 		return $this->files->lastModified($this->findTemplate($name)) <= $time;

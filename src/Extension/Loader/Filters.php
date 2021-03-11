@@ -6,6 +6,11 @@ use Twig\TwigFilter;
 
 class Filters extends Loader
 {
+	public function getName()
+	{
+		return 'Canvas_Extension_Loader_Filters';
+	}
+
 	public function getFilters()
 	{
 		$load = $this->config->get('canvas.extensions.filters', []);

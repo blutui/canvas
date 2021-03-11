@@ -3,51 +3,60 @@
 namespace Blutui\Canvas;
 
 use Exception;
-use Illuminate\View\ViewServiceProvider;
+use Illuminate\Support\ServiceProvider;
 use InvalidArgumentException;
 use Twig\Environment;
 use Twig\Extension\DebugExtension;
+use Twig\Extension\EscaperExtension;
 use Twig\Extension\ExtensionInterface;
 use Twig\Lexer;
 use Twig\Loader\ArrayLoader;
 use Twig\Loader\ChainLoader;
 
-class CanvasServiceProvider extends ViewServiceProvider
+class CanvasServiceProvider extends ServiceProvider
 {
 	/**
 	 * Register services.
-	 *
-	 * @return void
 	 */
-	public function register()
+	public function register(): void
 	{
+		$this->mergeConfigFrom(__DIR__ . '/../config/canvas.php', 'canvas');
+
 		$this->registerOptions();
 		$this->registerLoaders();
 		$this->registerEngine();
+
+		$this->commands([
+			Console\CleanCommand::class,
+			Console\InfoCommand::class,
+		]);
 	}
 
 	/**
 	 * Bootstrap services.
-	 *
-	 * @return void
 	 */
-	public function boot()
+	public function boot(): void
 	{
-		$this->mergeConfigFrom(__DIR__ . '/../config/canvas.php', 'canvas');
+		$this->configurePublishing();
 		$this->registerExtension();
+	}
 
+	/**
+	 * Configure the publishable resources offered by the package.
+	 */
+	protected function configurePublishing(): void
+	{
 		if ($this->app->runningInConsole()) {
 			$this->publishes([
 				__DIR__ . '/../config/canvas.php' => config_path('canvas.php'),
-			], 'canvas-config');
-
-			$this->commands([
-				Console\CanvasCommand::class,
-			]);
+			], 'config');
 		}
 	}
 
-	protected function registerExtension()
+	/**
+	 * Register the Twig extension in the Laravel View component.
+	 */
+	protected function registerExtension(): void
 	{
 		$this->app['view']->addExtension(
 			$this->app['twig.extension'],
@@ -58,7 +67,10 @@ class CanvasServiceProvider extends ViewServiceProvider
 		);
 	}
 
-	protected function registerOptions()
+	/**
+	 * Register Twig config option bindings.
+	 */
+	protected function registerOptions(): void
 	{
 		$this->app->bindIf('twig.extension', function () {
 			return $this->app['config']->get('canvas.twig.extension');
@@ -67,7 +79,9 @@ class CanvasServiceProvider extends ViewServiceProvider
 		$this->app->bindIf('twig.options', function () {
 			$options = $this->app['config']->get('canvas.twig.environment', []);
 
+			// Check whether we have the patch set
 			if (!isset($options['cache']) || is_null($options['cache'])) {
+				// No cache path set for Twig, lets set to the Laravel views storage folder.
 				$options['cache'] = storage_path('framework/views/twig');
 			}
 
@@ -77,6 +91,7 @@ class CanvasServiceProvider extends ViewServiceProvider
 		$this->app->bindIf('twig.extensions', function () {
 			$load = $this->app['config']->get('canvas.extensions.enabled', []);
 
+			// is debug enabled? If so enable debug extension.
 			$options = $this->app['twig.options'];
 			$isDebug = (bool) (isset($options['debug'])) ? $options['debug'] : false;
 
@@ -92,7 +107,10 @@ class CanvasServiceProvider extends ViewServiceProvider
 		});
 	}
 
-	protected function registerLoaders()
+	/**
+	 * Register Twig loader bindings.
+	 */
+	protected function registerLoaders(): void
 	{
 		$this->app->bindIf('twig.templates', function () {
 			return [];
@@ -118,7 +136,10 @@ class CanvasServiceProvider extends ViewServiceProvider
 		}, true);
 	}
 
-	protected function registerEngine()
+	/**
+	 * Register Twig engine bindings.
+	 */
+	protected function registerEngine(): void
 	{
 		$this->app->bindIf('twig', function () {
 			$extensions = $this->app['twig.extensions'];
@@ -129,6 +150,11 @@ class CanvasServiceProvider extends ViewServiceProvider
 				$this->app
 			);
 
+			foreach ($this->app['config']->get('canvas.twig.safe_classes', []) as $safeClass => $strategy) {
+				$twig->getExtension(EscaperExtension::class)->addSafeClass($safeClass, $strategy);
+			}
+
+			// Instantiate and add extensions
 			foreach ($extensions as $extension) {
 				// Get an instance of the extension
 				// Support for string, closure and an object
@@ -170,7 +196,10 @@ class CanvasServiceProvider extends ViewServiceProvider
 		});
 	}
 
-	public function provides()
+	/**
+	 * Get the services provided by the provider.
+	 */
+	public function provides(): array
 	{
 		return [
 			'twig.extension',
