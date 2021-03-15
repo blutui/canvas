@@ -2,7 +2,6 @@
 
 namespace Blutui\Canvas\Engine;
 
-use Blutui\Canvas\Twig\Template;
 use Exception;
 use Illuminate\View\Compilers\CompilerInterface;
 use InvalidArgumentException;

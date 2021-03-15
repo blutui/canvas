@@ -30,10 +30,6 @@ return [
 			// default: utf-8
 			'charset' => 'utf-8',
 
-			// The base template class to use for generated templates.
-			// default: Blutui\Canvas\Twig\Template
-			'base_template_class' => 'Blutui\Canvas\Twig\Template',
-
 			// An absolute path where to store the compiled templates, or false to disable caching. If null
 			// then the cache file path is used.
 			// default: cache file storage path
@@ -98,6 +94,7 @@ return [
 		'enabled' => [
 			'Blutui\Canvas\Extension\Loader\Filters',
 			'Blutui\Canvas\Extension\Loader\Functions',
+			'Blutui\Canvas\Extension\Loader\Globals',
 
 			'Blutui\Canvas\Extension\Laravel\Config',
 			'Blutui\Canvas\Extension\Laravel\Session',

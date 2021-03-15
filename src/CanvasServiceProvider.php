@@ -2,10 +2,13 @@
 
 namespace Blutui\Canvas;
 
+use Blutui\Canvas\Engine\Compiler;
+use Blutui\Canvas\Engine\Environment;
+use Blutui\Canvas\Engine\Twig;
+use Blutui\Canvas\Twig\Loader;
 use Exception;
 use Illuminate\Support\ServiceProvider;
 use InvalidArgumentException;
-use Twig\Environment;
 use Twig\Extension\DebugExtension;
 use Twig\Extension\EscaperExtension;
 use Twig\Extension\ExtensionInterface;
@@ -121,7 +124,7 @@ class CanvasServiceProvider extends ServiceProvider
 		});
 
 		$this->app->bindIf('twig.loader.viewfinder', function () {
-			return new Twig\Loader(
+			return new Loader(
 				$this->app['files'],
 				$this->app['view']->getFinder(),
 				$this->app['twig.extension']
@@ -184,11 +187,11 @@ class CanvasServiceProvider extends ServiceProvider
 		$this->app->alias('twig', Canvas::class);
 
 		$this->app->bindIf('twig.compiler', function () {
-			return new Engine\Compiler($this->app['twig']);
+			return new Compiler($this->app['twig']);
 		});
 
 		$this->app->bindIf('twig.engine', function () {
-			return new Engine\Twig(
+			return new Twig(
 				$this->app['twig.compiler'],
 				$this->app['twig.loader.viewfinder'],
 				$this->app['config']->get('canvas.twig.globals', [])

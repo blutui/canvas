@@ -10,12 +10,24 @@ use Twig\Error\LoaderError;
 
 class Twig extends CompilerEngine
 {
+	private $blacklist = [
+		'__env',
+		'app',
+	];
+
 	/**
 	 * Data that is passed to all templates.
 	 *
 	 * @var array
 	 */
 	protected $globalData = [];
+
+	/**
+	 * The Twig compiler instance.
+	 *
+	 * @var \Blutui\Canvas\Engine\Compiler
+	 */
+	protected $compiler;
 
 	/**
 	 * Used to find the file that has failed.
@@ -66,8 +78,14 @@ class Twig extends CompilerEngine
 	{
 		$data = array_merge($this->globalData, $data);
 
+		foreach ($data as $key => $value) {
+			if (in_array($key, $this->blacklist)) {
+				$data[$key] = null;
+			}
+		}
+
 		try {
-			$content = $this->compiler->load($path)->render($data);
+			$content = $this->compiler->load($path)->render(array_filter($data));
 		} catch (Error $ex) {
 			$this->handleTwigError($ex);
 		}
