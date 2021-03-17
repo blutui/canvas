@@ -96,6 +96,8 @@ return [
 			'Blutui\Canvas\Extension\Loader\Functions',
 			'Blutui\Canvas\Extension\Loader\Globals',
 
+			'Blutui\Canvas\Extension\Canvas\Globals',
+
 			'Blutui\Canvas\Extension\Laravel\Config',
 			'Blutui\Canvas\Extension\Laravel\Session',
 		],

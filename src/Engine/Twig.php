@@ -77,6 +77,8 @@ class Twig extends CompilerEngine
 	public function get($path, array $data = []): string
 	{
 		$data = array_merge($this->globalData, $data);
+		// Clean up path.
+		$path = preg_replace('#/+#', '/', $path);
 
 		foreach ($data as $key => $value) {
 			if (in_array($key, $this->blacklist)) {

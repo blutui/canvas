@@ -12,6 +12,7 @@
         "php": "^7.3|^8.0",
         "ext-json": "*",
         "illuminate/support": "^8.32",
+        "illuminate/view": "^8.32",
         "twig/twig": "^3.3"
     },
     "require-dev": {

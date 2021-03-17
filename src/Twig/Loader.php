@@ -93,9 +93,15 @@ class Loader implements LoaderInterface
 	 */
 	public function getSourceContext(string $name): Source
 	{
-		$path = $this->findTemplate($name);
+		$path = preg_replace('#/+#', '/', $this->findTemplate($name));
 
-		return new Source($this->files->get($path), $name, $path);
+		$name = str_replace($this->finder->getPaths(), '', $path);
+		$name = ltrim($name, '/');
+		// $name = str_replace('/', '.', $name);
+
+		$source = new Source($this->files->get($path), $name, $path);
+
+		return $source;
 	}
 
 	/**
