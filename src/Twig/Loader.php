@@ -11,112 +11,112 @@ use Twig\Source;
 
 class Loader implements LoaderInterface
 {
-	/**
-	 * @var \Illuminate\Filesystem\Filesystem
-	 */
-	protected $files;
+    /**
+     * @var \Illuminate\Filesystem\Filesystem
+     */
+    protected $files;
 
-	/**
-	 * @var \Illuminate\View\ViewFinderInterface
-	 */
-	protected $finder;
+    /**
+     * @var \Illuminate\View\ViewFinderInterface
+     */
+    protected $finder;
 
-	/**
-	 * @var string twig file extension
-	 */
-	protected $extension;
+    /**
+     * @var string twig file extension
+     */
+    protected $extension;
 
-	/**
-	 * @var array template lookup cache
-	 */
-	protected $cache = [];
+    /**
+     * @var array template lookup cache
+     */
+    protected $cache = [];
 
-	public function __construct(Filesystem $files, ViewFinderInterface $finder, $extension = 'twig')
-	{
-		$this->files = $files;
-		$this->finder = $finder;
-		$this->extension = $extension;
-	}
+    public function __construct(Filesystem $files, ViewFinderInterface $finder, $extension = 'twig')
+    {
+        $this->files = $files;
+        $this->finder = $finder;
+        $this->extension = $extension;
+    }
 
-	/**
-	 * Return path to template without the need for the extension.
-	 */
-	public function findTemplate(string $name): string
-	{
-		if ($this->files->exists($name)) {
-			return $name;
-		}
+    /**
+     * Return path to template without the need for the extension.
+     */
+    public function findTemplate(string $name): string
+    {
+        if ($this->files->exists($name)) {
+            return $name;
+        }
 
-		$name = $this->normalizeName($name);
+        $name = $this->normalizeName($name);
 
-		if (isset($this->cache[$name])) {
-			return $this->cache[$name];
-		}
+        if (isset($this->cache[$name])) {
+            return $this->cache[$name];
+        }
 
-		try {
-			$this->cache[$name] = $this->finder->find($name);
-		} catch (InvalidArgumentException $ex) {
-			throw new LoaderError($ex->getMessage());
-		}
+        try {
+            $this->cache[$name] = $this->finder->find($name);
+        } catch (InvalidArgumentException $ex) {
+            throw new LoaderError($ex->getMessage());
+        }
 
-		return $this->cache[$name];
-	}
+        return $this->cache[$name];
+    }
 
-	/**
-	 * Normalise the Twig template name to a name the ViewFinder can use.
-	 */
-	protected function normalizeName(string $name): string
-	{
-		if ($this->files->extension($name) === $this->extension) {
-			$name = substr($name, 0, -(strlen($this->extension) + 1));
-		}
+    /**
+     * Normalise the Twig template name to a name the ViewFinder can use.
+     */
+    protected function normalizeName(string $name): string
+    {
+        if ($this->files->extension($name) === $this->extension) {
+            $name = substr($name, 0, -(strlen($this->extension) + 1));
+        }
 
-		return $name;
-	}
+        return $name;
+    }
 
-	/**
-	 * {@inheritdoc}
-	 */
-	public function exists(string $name)
-	{
-		try {
-			$this->findTemplate($name);
-		} catch (LoaderError $exception) {
-			return false;
-		}
+    /**
+     * {@inheritdoc}
+     */
+    public function exists(string $name)
+    {
+        try {
+            $this->findTemplate($name);
+        } catch (LoaderError $exception) {
+            return false;
+        }
 
-		return true;
-	}
+        return true;
+    }
 
-	/**
-	 * {@inheritdoc}
-	 */
-	public function getSourceContext(string $name): Source
-	{
-		$path = preg_replace('#/+#', '/', $this->findTemplate($name));
+    /**
+     * {@inheritdoc}
+     */
+    public function getSourceContext(string $name): Source
+    {
+        $path = preg_replace('#/+#', '/', $this->findTemplate($name));
 
-		$name = str_replace($this->finder->getPaths(), '', $path);
-		$name = ltrim($name, '/');
-		// $name = str_replace('/', '.', $name);
+        $name = str_replace($this->finder->getPaths(), '', $path);
+        $name = ltrim($name, '/');
+        // $name = str_replace('/', '.', $name);
 
-		$source = new Source($this->files->get($path), $name, $path);
+        $source = new Source($this->files->get($path), $name, $path);
 
-		return $source;
-	}
+        return $source;
+    }
 
-	/**
-	 * {@inheritdoc}
-	 */
-	public function getCacheKey(string $name): string
-	{
-		return $this->findTemplate($name);
-	}
+    /**
+     * {@inheritdoc}
+     */
+    public function getCacheKey(string $name): string
+    {
+        return $this->findTemplate($name);
+    }
 
-	/**
-	 * {@inheritdoc}
-	 */
-	public function isFresh(string $name, int $time): bool
-	{
-		return $this->files->lastModified($this->findTemplate($name)) <= $time;
-	}
+    /**
+     * {@inheritdoc}
+     */
+    public function isFresh(string $name, int $time): bool
+    {
+        return $this->files->lastModified($this->findTemplate($name)) <= $time;
+    }
 }
