@@ -8,7 +8,7 @@ use Twig\Loader\LoaderInterface;
 
 class Canvas extends Environment
 {
-    const CANVAS_VERSION = '0.10.0';
+    const CANVAS_VERSION = '1.1.1';
 
     /**
      * @var \Illuminate\Contracts\Container\Container

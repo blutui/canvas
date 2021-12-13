@@ -92,14 +92,18 @@ return [
         |
         */
         'enabled' => [
-            'Blutui\Canvas\Extension\Loader\Filters',
-            'Blutui\Canvas\Extension\Loader\Functions',
-            'Blutui\Canvas\Extension\Loader\Globals',
+            Blutui\Canvas\Extension\Loader\Facades::class,
+            Blutui\Canvas\Extension\Loader\Filters::class,
+            Blutui\Canvas\Extension\Loader\Functions::class,
 
-            'Blutui\Canvas\Extension\Canvas\Globals',
-            'Blutui\Canvas\Extension\Canvas\StringExtension',
+            Blutui\Canvas\Extension\Canvas\Globals::class,
+            Blutui\Canvas\Extension\Canvas\StringExtension::class,
 
-            'Blutui\Canvas\Extension\Laravel\Session',
+            Blutui\Canvas\Extension\Laravel\Session::class,
+
+            /*
+             * Application Extensions...
+             */
         ],
 
         /*

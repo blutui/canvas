@@ -19,47 +19,47 @@ use Twig\Loader\ChainLoader;
 class CanvasServiceProvider extends ServiceProvider
 {
     /**
-     * Register services.
+     * Bootstrap any application services.
+     *
+     * @return void
      */
-    public function register(): void
+    public function boot()
+    {
+        $this->registerExtension();
+
+        if ($this->app->runningInConsole()) {
+            $this->publishes([
+                __DIR__ . '/../config/canvas.php' => config_path('canvas.php'),
+                'canvas-config',
+            ]);
+
+            $this->commands([
+                Console\CleanCommand::class,
+                Console\InfoCommand::class,
+            ]);
+        }
+    }
+
+    /**
+     * Register any application services.
+     *
+     * @return void
+     */
+    public function register()
     {
         $this->mergeConfigFrom(__DIR__ . '/../config/canvas.php', 'canvas');
 
         $this->registerOptions();
         $this->registerLoaders();
         $this->registerEngine();
-
-        $this->commands([
-            Console\CleanCommand::class,
-            Console\InfoCommand::class,
-        ]);
-    }
-
-    /**
-     * Bootstrap services.
-     */
-    public function boot(): void
-    {
-        $this->configurePublishing();
-        $this->registerExtension();
-    }
-
-    /**
-     * Configure the publishable resources offered by the package.
-     */
-    protected function configurePublishing(): void
-    {
-        if ($this->app->runningInConsole()) {
-            $this->publishes([
-                __DIR__ . '/../config/canvas.php' => config_path('canvas.php'),
-            ], 'config');
-        }
     }
 
     /**
      * Register the Twig extension in the Laravel View component.
+     *
+     * @return void
      */
-    protected function registerExtension(): void
+    protected function registerExtension()
     {
         $this->app['view']->addExtension(
             $this->app['twig.extension'],
