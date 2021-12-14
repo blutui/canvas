@@ -21,7 +21,7 @@ class CleanCommand extends Command
      */
     public function handle(): void
     {
-        $twig = $this->laravel['twig'];
+        $twig = $this->laravel['canvas'];
         $files = $this->laravel['files'];
         $cacheDir = $twig->getCache();
 

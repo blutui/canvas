@@ -22,20 +22,20 @@ class Loader implements LoaderInterface
     protected $finder;
 
     /**
-     * @var string twig file extension
+     * @var array twig file extension
      */
-    protected $extension;
+    protected $extensions;
 
     /**
      * @var array template lookup cache
      */
     protected $cache = [];
 
-    public function __construct(Filesystem $files, ViewFinderInterface $finder, $extension = 'twig')
+    public function __construct(Filesystem $files, ViewFinderInterface $finder, $extensions = ['canvas'])
     {
         $this->files = $files;
         $this->finder = $finder;
-        $this->extension = $extension;
+        $this->extensions = $extensions;
     }
 
     /**
@@ -64,11 +64,15 @@ class Loader implements LoaderInterface
 
     /**
      * Normalise the Twig template name to a name the ViewFinder can use.
+     *
+     * @return string
      */
-    protected function normalizeName(string $name): string
+    protected function normalizeName(string $name)
     {
-        if ($this->files->extension($name) === $this->extension) {
-            $name = substr($name, 0, -(strlen($this->extension) + 1));
+        foreach ($this->extensions as $extension) {
+            if ($this->files->extension($name) === $extension) {
+                $name = substr($name, 0, -(strlen($extension) + 1));
+            }
         }
 
         return $name;

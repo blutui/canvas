@@ -3,13 +3,14 @@
 namespace Blutui\Canvas\Engine;
 
 use Exception;
+use Illuminate\View\Compilers\Compiler as ViewCompiler;
 use Illuminate\View\Compilers\CompilerInterface;
 use InvalidArgumentException;
 use Twig\Environment;
 use Twig\Error\LoaderError;
 use Twig\TemplateWrapper;
 
-class Compiler implements CompilerInterface
+class Compiler extends ViewCompiler implements CompilerInterface
 {
     /**
      * @var Environment
@@ -30,16 +31,6 @@ class Compiler implements CompilerInterface
     public function getTwig(): Environment
     {
         return $this->twig;
-    }
-
-    /**
-     * Twig handles this for us. Here to satisfy interface.
-     *
-     * {@inheritdoc}
-     */
-    public function getCompiledPath($path)
-    {
-        return $this->twig->getCacheFilename($path);
     }
 
     /**
