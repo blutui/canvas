@@ -11,6 +11,6 @@ class Canvas extends Facade
      */
     protected static function getFacadeAccessor()
     {
-        return 'twig';
+        return 'canvas';
     }
 }

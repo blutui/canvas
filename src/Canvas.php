@@ -25,4 +25,9 @@ class Canvas extends Environment
 
         $this->app = $app;
     }
+
+    public function setPaths(array $paths)
+    {
+        $this->app['view']->getFinder()->setPaths($paths);
+    }
 }

@@ -61,13 +61,18 @@ class CanvasServiceProvider extends ServiceProvider
      */
     protected function registerExtension()
     {
-        $this->app['view']->addExtension(
-            $this->app['twig.extension'],
-            'twig',
-            function () {
-                return $this->app['twig.engine'];
-            }
-        );
+        $extensions = config('canvas.canvas.extensions');
+        $extensions = is_array($extensions) ? $extensions : [$extensions];
+
+        foreach ($extensions as $extension) {
+            $this->app['view']->addExtension(
+                $extension,
+                'canvas',
+                function () {
+                    return $this->app['canvas.engine'];
+                }
+            );
+        }
     }
 
     /**
@@ -75,27 +80,23 @@ class CanvasServiceProvider extends ServiceProvider
      */
     protected function registerOptions(): void
     {
-        $this->app->bindIf('twig.extension', function () {
-            return $this->app['config']->get('canvas.twig.extension');
-        });
-
-        $this->app->bindIf('twig.options', function () {
-            $options = $this->app['config']->get('canvas.twig.environment', []);
+        $this->app->bindIf('canvas.options', function () {
+            $options = $this->app['config']->get('canvas.canvas.environment', []);
 
             // Check whether we have the patch set
             if (! isset($options['cache']) || is_null($options['cache'])) {
                 // No cache path set for Twig, lets set to the Laravel views storage folder.
-                $options['cache'] = storage_path('framework/views/twig');
+                $options['cache'] = storage_path('framework/views/canvas');
             }
 
             return $options;
         });
 
-        $this->app->bindIf('twig.extensions', function () {
+        $this->app->bindIf('canvas.extensions', function () {
             $load = $this->app['config']->get('canvas.extensions.enabled', []);
 
             // is debug enabled? If so enable debug extension.
-            $options = $this->app['twig.options'];
+            $options = $this->app['canvas.options'];
             $isDebug = (bool) (isset($options['debug'])) ? $options['debug'] : false;
 
             if ($isDebug) {
@@ -105,7 +106,7 @@ class CanvasServiceProvider extends ServiceProvider
             return $load;
         });
 
-        $this->app->bindIf('twig.lexer', function () {
+        $this->app->bindIf('canvas.lexer', function () {
             return null;
         });
     }
@@ -115,26 +116,26 @@ class CanvasServiceProvider extends ServiceProvider
      */
     protected function registerLoaders(): void
     {
-        $this->app->bindIf('twig.templates', function () {
+        $this->app->bindIf('canvas.templates', function () {
             return [];
         });
 
-        $this->app->bindIf('twig.loader.array', function ($app) {
-            return new ArrayLoader($app['twig.templates']);
+        $this->app->bindIf('canvas.loader.array', function ($app) {
+            return new ArrayLoader($app['canvas.templates']);
         });
 
-        $this->app->bindIf('twig.loader.viewfinder', function () {
+        $this->app->bindIf('canvas.loader.viewfinder', function () {
             return new Loader(
                 $this->app['files'],
                 $this->app['view']->getFinder(),
-                $this->app['twig.extension']
+                config('canvas.canvas.extensions')
             );
         });
 
-        $this->app->bindIf('twig.loader', function () {
+        $this->app->bindIf('canvas.loader', function () {
             return new ChainLoader([
-                $this->app['twig.loader.array'],
-                $this->app['twig.loader.viewfinder'],
+                $this->app['canvas.loader.array'],
+                $this->app['canvas.loader.viewfinder'],
             ]);
         }, true);
     }
@@ -144,18 +145,18 @@ class CanvasServiceProvider extends ServiceProvider
      */
     protected function registerEngine(): void
     {
-        $this->app->bindIf('twig', function () {
-            $extensions = $this->app['twig.extensions'];
-            $lexer = $this->app['twig.lexer'];
-            $twig = new Canvas(
-                $this->app['twig.loader'],
-                $this->app['twig.options'],
+        $this->app->bindIf('canvas', function () {
+            $extensions = $this->app['canvas.extensions'];
+            $lexer = $this->app['canvas.lexer'];
+            $canvas = new Canvas(
+                $this->app['canvas.loader'],
+                $this->app['canvas.options'],
                 $this->app
             );
 
-            foreach ($this->app['config']->get('canvas.twig.safe_classes', []) as $safeClass => $strategy) {
+            foreach ($this->app['config']->get('canvas.canvas.safe_classes', []) as $safeClass => $strategy) {
                 /** @var \Twig\Extension\EscaperExtension $escaperExtension */
-                $escaperExtension = $twig->getExtension(EscaperExtension::class);
+                $escaperExtension = $canvas->getExtension(EscaperExtension::class);
                 $escaperExtension->addSafeClass($safeClass, $strategy);
             }
 
@@ -170,33 +171,33 @@ class CanvasServiceProvider extends ServiceProvider
                         throw new InvalidArgumentException("Cannot instantiate Twig extension '$extension': " . $e->getMessage());
                     }
                 } elseif (is_callable($extension)) {
-                    $extension = $extension($this->app, $twig);
+                    $extension = $extension($this->app, $canvas);
                 } elseif (! is_a($extension, ExtensionInterface::class)) {
                     throw new InvalidArgumentException('Incorrect extension type');
                 }
 
-                $twig->addExtension($extension);
+                $canvas->addExtension($extension);
             }
 
             if (is_a($lexer, Lexer::class)) {
-                $twig->setLexer($lexer);
+                $canvas->setLexer($lexer);
             }
 
-            return $twig;
+            return $canvas;
         }, true);
 
-        $this->app->alias('twig', Environment::class);
-        $this->app->alias('twig', Canvas::class);
+        $this->app->alias('canvas', Environment::class);
+        $this->app->alias('canvas', Canvas::class);
 
-        $this->app->bindIf('twig.compiler', function () {
-            return new Compiler($this->app['twig']);
+        $this->app->bindIf('canvas.compiler', function () {
+            return new Compiler($this->app['canvas']);
         });
 
-        $this->app->bindIf('twig.engine', function () {
+        $this->app->bindIf('canvas.engine', function () {
             return new Twig(
-                $this->app['twig.compiler'],
-                $this->app['twig.loader.viewfinder'],
-                $this->app['config']->get('canvas.twig.globals', [])
+                $this->app['canvas.compiler'],
+                $this->app['canvas.loader.viewfinder'],
+                $this->app['config']->get('canvas.canvas.globals', [])
             );
         });
     }
@@ -207,17 +208,16 @@ class CanvasServiceProvider extends ServiceProvider
     public function provides(): array
     {
         return [
-            'twig.extension',
-            'twig.options',
-            'twig.extensions',
-            'twig.lexer',
-            'twig.templates',
-            'twig.loader.array',
-            'twig.loader.viewfinder',
-            'twig.loader',
-            'twig',
-            'twig.compiler',
-            'twig.engine',
+            'canvas.options',
+            'canvas.extensions',
+            'canvas.lexer',
+            'canvas.templates',
+            'canvas.loader.array',
+            'canvas.loader.viewfinder',
+            'canvas.loader',
+            'canvas',
+            'canvas.compiler',
+            'canvas.engine',
         ];
     }
 }
