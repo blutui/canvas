@@ -75,6 +75,8 @@ class Loader implements LoaderInterface
             }
         }
 
+        $name = ltrim($name, '/');
+
         return $name;
     }
 
