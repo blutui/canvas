@@ -1,6 +1,6 @@
 <?php
 
-namespace Blutui\Canvas\Facade;
+namespace Blutui\Canvas\Facades;
 
 use Illuminate\Support\Facades\Facade;
 
