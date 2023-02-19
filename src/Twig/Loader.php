@@ -31,7 +31,10 @@ class Loader implements LoaderInterface
      */
     protected $cache = [];
 
-    public function __construct(Filesystem $files, ViewFinderInterface $finder, $extensions = ['canvas'])
+    /**
+     * Create a new Canvas Loader instance.
+     */
+    public function __construct(Filesystem $files, ViewFinderInterface $finder, array $extensions = ['canvas'])
     {
         $this->files = $files;
         $this->finder = $finder;
@@ -64,10 +67,8 @@ class Loader implements LoaderInterface
 
     /**
      * Normalise the Twig template name to a name the ViewFinder can use.
-     *
-     * @return string
      */
-    protected function normalizeName(string $name)
+    protected function normalizeName(string $name): string
     {
         foreach ($this->extensions as $extension) {
             if ($this->files->extension($name) === $extension) {
@@ -83,7 +84,7 @@ class Loader implements LoaderInterface
     /**
      * {@inheritdoc}
      */
-    public function exists(string $name)
+    public function exists(string $name): bool
     {
         try {
             $this->findTemplate($name);

@@ -8,14 +8,20 @@ use Twig\Loader\LoaderInterface;
 
 class Canvas extends Environment
 {
+    /**
+     * The current Canvas version.
+     */
     const CANVAS_VERSION = '1.2.0';
 
     /**
-     * @var \Illuminate\Contracts\Container\Container
+     * The application container instance.
      */
-    protected $app;
+    protected ?Container $app;
 
-    public function __construct(LoaderInterface $loader, $options = [], Container $app = null)
+    /**
+     * Create a new Canvas instance.
+     */
+    public function __construct(LoaderInterface $loader, array $options = [], Container $app = null)
     {
         if (isset($options['autoescape']) && true === $options['autoescape']) {
             $options['autoescape'] = 'html';
@@ -26,7 +32,10 @@ class Canvas extends Environment
         $this->app = $app;
     }
 
-    public function setPaths(array $paths)
+    /**
+     * Set the Canvas file paths.
+     */
+    public function setPaths(array $paths): void
     {
         $this->app['view']->getFinder()->setPaths($paths);
     }

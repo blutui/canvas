@@ -20,10 +20,8 @@ class CanvasServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
         $this->registerExtension();
 
@@ -42,10 +40,8 @@ class CanvasServiceProvider extends ServiceProvider
 
     /**
      * Register any application services.
-     *
-     * @return void
      */
-    public function register()
+    public function register(): void
     {
         $this->mergeConfigFrom(__DIR__ . '/../config/canvas.php', 'canvas');
 
@@ -56,10 +52,8 @@ class CanvasServiceProvider extends ServiceProvider
 
     /**
      * Register the Twig extension in the Laravel View component.
-     *
-     * @return void
      */
-    protected function registerExtension()
+    protected function registerExtension(): void
     {
         $extensions = config('canvas.canvas.extensions');
         $extensions = is_array($extensions) ? $extensions : [$extensions];

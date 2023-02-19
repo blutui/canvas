@@ -7,6 +7,11 @@ use Twig\Extension\AbstractExtension;
 
 abstract class Loader extends AbstractExtension
 {
+    protected $config;
+
+    /**
+     * Create a new Loader instance.
+     */
     public function __construct(Config $config)
     {
         $this->config = $config;
