@@ -7,14 +7,20 @@ use Twig\TwigFilter;
 
 final class StringExtension extends AbstractExtension
 {
-    public function getFilters()
+    /**
+     * {@inheritdoc}
+     */
+    public function getFilters(): array
     {
         return [
             new TwigFilter('reading_time', [$this, 'estimatedReadingTime']),
         ];
     }
 
-    public function estimatedReadingTime(string $text, $words_per_minute = 250, $raw = false)
+    /**
+     * Estimate the time taken to read the given text.
+     */
+    public function estimatedReadingTime(string $text, $words_per_minute = 250, $raw = false): array|string
     {
         $clean_text = strip_tags($text);
         $word_count = str_word_count($clean_text);
