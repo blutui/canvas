@@ -33,6 +33,6 @@ final class StringExtension extends AbstractExtension
 
         return $raw
             ? $time
-            : $minutes . ' minute' . (1 == $minutes ? '' : 's') . ', ' . $seconds . ' second' . (1 == $seconds ? '' : 's');
+            : $minutes . ' minute' . ($minutes == 1 ? '' : 's') . ', ' . $seconds . ' second' . ($seconds == 1 ? '' : 's');
     }
 }

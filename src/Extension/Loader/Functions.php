@@ -12,7 +12,7 @@ class Functions extends Loader
         $functions = [];
 
         foreach ($load as $method => $callable) {
-            list($method, $callable, $options) = $this->parseCallable($method, $callable);
+            [$method, $callable, $options] = $this->parseCallable($method, $callable);
 
             $function = new TwigFunction(
                 $method,

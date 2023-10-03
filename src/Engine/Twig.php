@@ -38,8 +38,6 @@ class Twig extends CompilerEngine
 
     /**
      * Create a new Twig view engine instance.
-     *
-     * @param \Blutui\Canvas\Engine\Compiler $compiler
      */
     public function __construct(Compiler $compiler, Loader $loader, array $globalData = [])
     {
@@ -104,7 +102,7 @@ class Twig extends CompilerEngine
     {
         $context = $ex->getSourceContext();
 
-        if (null === $context) {
+        if ($context === null) {
             throw $ex;
         }
 

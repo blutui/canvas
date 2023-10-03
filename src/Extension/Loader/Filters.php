@@ -17,7 +17,7 @@ class Filters extends Loader
         $filters = [];
 
         foreach ($load as $method => $callable) {
-            list($method, $callable, $options) = $this->parseCallable($method, $callable);
+            [$method, $callable, $options] = $this->parseCallable($method, $callable);
 
             $filter = new TwigFilter(
                 $method,
