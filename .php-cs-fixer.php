@@ -17,12 +17,9 @@ $rules = [
             'return',
         ],
     ],
-    'braces' => [
-        'allow_single_line_anonymous_class_with_empty_body' => true,
-        'allow_single_line_closure' => true,
-        'position_after_control_structures' => 'same',
-        'position_after_functions_and_oop_constructs' => 'next',
-        'position_after_anonymous_constructs' => 'next',
+    'control_structure_braces' => true,
+    'control_structure_continuation_position' => [
+        'position' => 'same_line',
     ],
     'curly_braces_position' => [
         'control_structures_opening_brace' => 'same_line',
@@ -54,6 +51,7 @@ $rules = [
     ],
     'constant_case' => ['case' => 'lower'],
     'declare_equal_normalize' => true,
+    'declare_parentheses' => true,
     'elseif' => true,
     'encoding' => true,
     'full_opening_tag' => true,
@@ -78,6 +76,7 @@ $rules = [
     'method_argument_space' => [
         'on_multiline' => 'ignore',
     ],
+    'method_chaining_indentation' => true,
     'multiline_whitespace_before_semicolons' => [
         'strategy' => 'no_multi_line',
     ],
@@ -105,6 +104,7 @@ $rules = [
         'use' => 'echo',
     ],
     'no_multiline_whitespace_around_double_arrow' => true,
+    'no_multiple_statements_per_line' => true,
     'no_short_bool_cast' => true,
     'no_singleline_whitespace_before_semicolons' => true,
     'no_spaces_after_function_name' => true,
@@ -113,6 +113,10 @@ $rules = [
         'positions' => ['inside', 'outside'],
     ],
     'no_spaces_inside_parenthesis' => true,
+    'no_superfluous_phpdoc_tags' => [
+        'allow_mixed' => true,
+        'allow_unused_params' => true,
+    ],
     'no_trailing_comma_in_singleline' => true,
     'no_trailing_whitespace' => true,
     'no_trailing_whitespace_in_comment' => true,
@@ -163,6 +167,7 @@ $rules = [
         'comment_types' => ['hash'],
     ],
     'single_quote' => true,
+    'single_space_around_construct' => true,
     'space_after_semicolon' => true,
     'standardize_not_equals' => true,
     'statement_indentation' => false,
@@ -177,6 +182,12 @@ $rules = [
         'elements' => ['method', 'property'],
     ],
     'whitespace_after_comma_in_array' => true,
+    'yoda_style' => [
+        'always_move_variable' => false,
+        'equal' => false,
+        'identical' => false,
+        'less_and_greater' => false,
+    ],
 ];
 
 $finder = Finder::create()

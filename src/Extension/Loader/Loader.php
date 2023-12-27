@@ -47,7 +47,7 @@ abstract class Loader extends AbstractExtension
                 $method = $callable;
             }
 
-            if (false !== strpos($callable, '@')) {
+            if (strpos($callable, '@') !== false) {
                 $callable = explode('@', $callable, 2);
             }
         }

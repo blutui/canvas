@@ -13,7 +13,7 @@ class Facades extends Loader implements GlobalsInterface
         $globals = [];
 
         foreach ($load as $facade => $options) {
-            list($facade, $callable, $options) = $this->parseCallable($facade, $options);
+            [$facade, $callable, $options] = $this->parseCallable($facade, $options);
 
             $globals[$facade] = new Caller($callable, $options);
         }
