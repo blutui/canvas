@@ -3,12 +3,12 @@
 namespace Blutui\Canvas;
 
 use Blutui\Canvas\Engine\Compiler;
-use Blutui\Canvas\Engine\Environment;
 use Blutui\Canvas\Engine\Twig;
 use Blutui\Canvas\Twig\Loader;
 use Exception;
 use Illuminate\Support\ServiceProvider;
 use InvalidArgumentException;
+use Twig\Environment;
 use Twig\Extension\DebugExtension;
 use Twig\Extension\EscaperExtension;
 use Twig\Extension\ExtensionInterface;
@@ -149,7 +149,7 @@ class CanvasServiceProvider extends ServiceProvider
             );
 
             foreach ($this->app['config']->get('canvas.canvas.safe_classes', []) as $safeClass => $strategy) {
-                /** @var \Twig\Extension\EscaperExtension $escaperExtension */
+                /** @var EscaperExtension $escaperExtension */
                 $escaperExtension = $canvas->getExtension(EscaperExtension::class);
                 $escaperExtension->addSafeClass($safeClass, $strategy);
             }

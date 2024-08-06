@@ -21,7 +21,7 @@ class Canvas extends Environment
     /**
      * Create a new Canvas instance.
      */
-    public function __construct(LoaderInterface $loader, array $options = [], Container $app = null)
+    public function __construct(LoaderInterface $loader, array $options = [], ?Container $app = null)
     {
         if (isset($options['autoescape']) && $options['autoescape'] === true) {
             $options['autoescape'] = 'html';

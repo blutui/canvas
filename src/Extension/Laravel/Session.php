@@ -9,14 +9,14 @@ use Twig\TwigFunction;
 class Session extends AbstractExtension
 {
     /**
-     * @var \Illuminate\Session\Store
+     * @var Store
      */
     protected $session;
 
     /**
      * Create a new session extension.
      *
-     * @param \Illuminate\Session\Store
+     * @param Store
      */
     public function __construct(Store $session)
     {

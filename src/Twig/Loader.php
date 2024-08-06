@@ -12,12 +12,12 @@ use Twig\Source;
 class Loader implements LoaderInterface
 {
     /**
-     * @var \Illuminate\Filesystem\Filesystem
+     * @var Filesystem
      */
     protected $files;
 
     /**
-     * @var \Illuminate\View\ViewFinderInterface
+     * @var ViewFinderInterface
      */
     protected $finder;
 
