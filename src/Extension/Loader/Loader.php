@@ -22,7 +22,6 @@ abstract class Loader extends AbstractExtension
      *
      * @param int|string   $method
      * @param string|array $callable
-     *
      * @return array
      */
     protected function parseCallable($method, $callable)

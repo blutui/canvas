@@ -25,14 +25,14 @@ class Twig extends CompilerEngine
     /**
      * The Twig compiler instance.
      *
-     * @var \Blutui\Canvas\Engine\Compiler
+     * @var Compiler
      */
     protected $compiler;
 
     /**
      * Used to find the file that has failed.
      *
-     * @var \Blutui\Canvas\Twig\Loader
+     * @var Loader
      */
     protected $loader = [];
 
@@ -70,7 +70,7 @@ class Twig extends CompilerEngine
      *
      * @param string $path full file path to Twig template
      *
-     * @throws Error|\ErrorException when unable to load the requested path
+     * @throws Error|ErrorException when unable to load the requested path
      */
     public function get($path, array $data = []): string
     {
@@ -96,7 +96,7 @@ class Twig extends CompilerEngine
     /**
      * Handle a TwigError exception.
      *
-     * @throws Error|\ErrorException
+     * @throws Error|ErrorException
      */
     protected function handleTwigError(Error $ex)
     {

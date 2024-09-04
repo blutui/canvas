@@ -63,7 +63,7 @@ class Compiler extends ViewCompiler implements CompilerInterface
      *
      * @param string $path
      *
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     public function load($path): TemplateWrapper
     {

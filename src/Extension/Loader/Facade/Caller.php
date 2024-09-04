@@ -59,7 +59,6 @@ class Caller
      * Supports marking the method as safe, i.e. the returned HTML won't be escaped.
      *
      * @param string $method
-     *
      * @return mixed
      */
     public function __call($method, array $arguments)
