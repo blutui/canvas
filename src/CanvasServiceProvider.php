@@ -10,11 +10,11 @@ use Illuminate\Support\ServiceProvider;
 use InvalidArgumentException;
 use Twig\Environment;
 use Twig\Extension\DebugExtension;
-use Twig\Extension\EscaperExtension;
 use Twig\Extension\ExtensionInterface;
 use Twig\Lexer;
 use Twig\Loader\ArrayLoader;
 use Twig\Loader\ChainLoader;
+use Twig\Runtime\EscaperRuntime;
 
 class CanvasServiceProvider extends ServiceProvider
 {
@@ -149,9 +149,7 @@ class CanvasServiceProvider extends ServiceProvider
             );
 
             foreach ($this->app['config']->get('canvas.canvas.safe_classes', []) as $safeClass => $strategy) {
-                /** @var EscaperExtension $escaperExtension */
-                $escaperExtension = $canvas->getExtension(EscaperExtension::class);
-                $escaperExtension->addSafeClass($safeClass, $strategy);
+                $canvas->getRuntime(EscaperRuntime::class)->addSafeClass($safeClass, $strategy);
             }
 
             // Instantiate and add extensions
