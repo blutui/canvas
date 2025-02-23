@@ -80,7 +80,7 @@ class Twig extends CompilerEngine
 
         foreach ($data as $key => $value) {
             if (in_array($key, $this->blacklist)) {
-                $data[$key] = null;
+                unset($data[$key]);
             }
         }
 

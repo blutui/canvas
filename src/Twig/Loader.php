@@ -102,15 +102,16 @@ class Loader implements LoaderInterface
     {
         /** @var \Illuminate\View\FileViewFinder $finder */
         $finder = $this->finder;
+
         $path = preg_replace('#/+#', '/', $this->findTemplate($name));
 
-        $name = str_replace($finder->getPaths(), '', $path);
-        $name = ltrim($name, '/');
+        // $name = str_replace($finder->getPaths(), '', $path);
+        // $name = ltrim($name, '/');
+        // $name = str_replace('.canvas', '', $name);
+        // $name = str_replace('.html', '', $name);
         // $name = str_replace('/', '.', $name);
 
-        $source = new Source($this->files->get($path), $name, $path);
-
-        return $source;
+        return new Source($this->files->get($path), $name, $path);
     }
 
     /**

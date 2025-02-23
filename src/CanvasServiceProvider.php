@@ -182,7 +182,7 @@ class CanvasServiceProvider extends ServiceProvider
         $this->app->alias('canvas', Canvas::class);
 
         $this->app->bindIf('canvas.compiler', function () {
-            return new Compiler($this->app['canvas']);
+            return new Compiler($this->app['canvas'], $this->app['files']);
         });
 
         $this->app->bindIf('canvas.engine', function () {

@@ -11,7 +11,7 @@ class Canvas extends Environment
     /**
      * The current Canvas version.
      */
-    const CANVAS_VERSION = '1.2.0';
+    const CANVAS_VERSION = '2.2.0';
 
     /**
      * The application container instance.
