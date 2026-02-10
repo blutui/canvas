@@ -24,6 +24,7 @@ class CanvasServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->registerExtension();
+        $this->registerDynamicRoutes();
 
         if ($this->app->runningInConsole()) {
             $this->publishes([
@@ -35,6 +36,40 @@ class CanvasServiceProvider extends ServiceProvider
                 Console\CleanCommand::class,
                 Console\InfoCommand::class,
             ]);
+        }
+    }
+
+    /**
+     * Register dynamic routes based on Next.js-style template patterns.
+     */
+    protected function registerDynamicRoutes(): void
+    {
+        $templateDir = base_path('resources/views');
+        if (!is_dir($templateDir)) {
+            return;
+        }
+
+        $files = glob($templateDir . '/**/*[[]*[]]*.html'); // matches files with brackets in name
+        foreach ($files as $file) {
+            $filename = basename($file);
+            $pattern = preg_replace('/\.html$/', '', $filename);
+            $parsed = \Blutui\Canvas\Engine\RoutePatternParser::parse($filename);
+            $routePattern = $parsed['laravel'];
+            $param = $parsed['param'];
+            $isCatchAll = $parsed['catchAll'];
+            $isOptional = $parsed['optional'];
+
+            // Register route with Laravel
+            \Illuminate\Support\Facades\Route::get($routePattern, function (...$args) use ($file, $param, $isCatchAll, $isOptional) {
+                $viewName = str_replace('.html', '', $file);
+                if ($isCatchAll || $isOptional) {
+                    // Pass all segments as array
+                    return view($viewName, [$param => $args]);
+                } else {
+                    // Single segment
+                    return view($viewName, [$param => $args[0] ?? null]);
+                }
+            });
         }
     }
 
